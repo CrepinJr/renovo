@@ -4,7 +4,7 @@
   <p><strong>Renouveau &amp; Paix intérieure</strong></p>
   <p>
     Application mobile minimaliste et apaisante pour suivre son rythme de confession,
-    anticiper les prochaines échéances sur un cycle de 21 jours et visualiser son cheminement spirituel.
+    planifier ses prochaines échéances sur un cycle personnalisable et visualiser son cheminement spirituel.
   </p>
 
   <p>
@@ -29,9 +29,12 @@ L'application fonctionne aussi bien **100 % hors-ligne** (stockage local SQLite)
 
 ## Fonctionnalités principales
 
-- **Calendrier & Cycle de 21 jours aligné sur le samedi :**
-  - Suivi visuel des confessions effectuées (pastilles **Vert Émeraude**) et des prochaines échéances recommandées (repères **Or antique**).
+- **Calendrier & planification personnalisée (V2.2.0) :**
+  - Suivi visuel des confessions effectuées (pastilles **Vert Émeraude**), de la prochaine échéance planifiée et des occurrences projetées.
+  - Cycle configurable de **1 à 12 semaines**, aligné sur le jour préféré de l’utilisateur, avec planification et reprogrammation indépendantes de l’historique.
+  - Carte de bienvenue dismissible au premier lancement, avec restauration des données et réglages depuis le compte cloud.
   - Ajout, consultation, modification et suppression rapide des entrées avec notes personnelles optionnelles.
+- **Kit du pénitent & À propos :** guide en quatre étapes chargé depuis un asset JSON, illustré par des SVG légers, et aide intégrée sur l’utilisation de Renovo et les repères du calendrier.
 - **Architecture hybride Offline-First & Cloud Sync (V2) :**
   - **Mode local :** utilisation immédiate sans création de compte grâce à SQLite.
   - **Sauvegarde Cloud :** connexion en un geste avec Google Sign-In, migration automatique et sans doublon des données locales vers Cloud Firestore, et persistance hors-ligne native.
@@ -41,7 +44,7 @@ L'application fonctionne aussi bien **100 % hors-ligne** (stockage local SQLite)
   - **Export CSV :** téléchargement complet de l'historique annuel au format tableur.
   - **Carte de partage PNG haute résolution :** génération d'une carte visuelle personnalisable avec choix d'un **pseudo** (et masquage de l'adresse e-mail par défaut) prête à être partagée.
 - **Thèmes Clair & Sombre :**
-  - Palette *Albâtre* (`#FAF8F5`) le jour et *Obsidienne* (`#121316`) la nuit, relevée par l'Indigo liturgique (`#2C3E6B`), l'Or antique (`#D49A3A`) et le Vert Émeraude (`#2E7D5B`).
+  - Palette *Albâtre* (`#FAF8F5`) le jour et *Obsidienne* (`#121316`) la nuit, relevée par l'Indigo liturgique (`#2C3E6B`), l'Or (`#C59B27`) et le Vert Émeraude (`#2E7D5B`).
 
 ---
 

@@ -5,26 +5,58 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/utils/date_utils.dart';
 import '../core/utils/prediction_calculator.dart';
 import 'confessions_provider.dart';
+import 'confession_schedule_provider.dart';
 import 'frequency_provider.dart';
+import 'preferred_weekday_provider.dart';
 
 /// Provider generating upcoming predicted confession dates for 6 months.
 /// Automatically recalculates whenever the latest confession changes.
 final predictionsProvider = Provider<List<DateTime>>((ref) {
+  final schedule = ref.watch(confessionScheduleProvider).asData?.value;
+  final cycleWeeks =
+      ref.watch(confessionFrequencyWeeksProvider).asData?.value ??
+      PredictionCalculator.defaultCycleWeeks;
+  final preferredWeekday =
+      ref.watch(preferredWeekdayProvider).asData?.value ?? DateTime.saturday;
+  final now = ref.watch(predictionNowProvider).asData?.value ?? DateTime.now();
+
+  if (schedule?.isManualOverride == true && schedule?.date != null) {
+    final chosenDate = schedule!.date!;
+    return [
+      chosenDate,
+      ...PredictionCalculator.calculatePredictions(
+        latestConfessionDate: chosenDate,
+        cycleWeeks: cycleWeeks,
+        preferredWeekday: preferredWeekday,
+        now: now,
+      ),
+    ];
+  }
+
   final latestConfession = ref.watch(latestConfessionProvider);
   if (latestConfession == null) {
     return const [];
   }
-
-  final cycleWeeks =
-      ref.watch(confessionFrequencyWeeksProvider).asData?.value ??
-      PredictionCalculator.defaultCycleWeeks;
-  final now = ref.watch(predictionNowProvider).asData?.value ?? DateTime.now();
   return PredictionCalculator.calculatePredictions(
     latestConfessionDate: latestConfession.date,
     cycleWeeks: cycleWeeks,
+    preferredWeekday: preferredWeekday,
     now: now,
   );
 });
+
+final activeUpcomingDateProvider = Provider<DateTime?>((ref) {
+  final schedule = ref.watch(confessionScheduleProvider).asData?.value;
+  if (schedule?.isManualOverride == true) return schedule?.date;
+  final predictions = ref.watch(predictionsProvider);
+  return predictions.isEmpty ? schedule?.date : predictions.first;
+});
+
+final activeScheduleIsManualProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(confessionScheduleProvider).asData?.value.isManualOverride ??
+      false,
+);
 
 /// Emits at each 72-hour threshold so overdue predictions update while the app
 /// remains open, as well as when the latest confession changes.
@@ -33,6 +65,8 @@ final predictionNowProvider = StreamProvider<DateTime>((ref) {
   final cycleWeeks =
       ref.watch(confessionFrequencyWeeksProvider).asData?.value ??
       PredictionCalculator.defaultCycleWeeks;
+  final preferredWeekday =
+      ref.watch(preferredWeekdayProvider).asData?.value ?? DateTime.saturday;
   final controller = StreamController<DateTime>();
   Timer? timer;
 
@@ -46,6 +80,7 @@ final predictionNowProvider = StreamProvider<DateTime>((ref) {
         PredictionCalculator.calculatePredictions(
               latestConfessionDate: latestConfessionDate,
               cycleWeeks: cycleWeeks,
+              preferredWeekday: preferredWeekday,
               now: now,
             )
             .map((date) => date.add(const Duration(hours: 72)))

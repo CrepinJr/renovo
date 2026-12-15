@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../core/theme/app_theme.dart';
 import '../core/utils/date_utils.dart';
 import '../data/models/confession.dart';
 import '../data/repositories/confession_repository.dart';
 import '../providers/confessions_provider.dart';
+import '../providers/confession_schedule_provider.dart';
 
 /// Modal bottom sheet for adding or editing an effective confession.
 /// Replicates the Stitch "Nouvelle confession" design with 24px top corners,
@@ -22,7 +24,8 @@ class ConfessionFormSheet extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<ConfessionFormSheet> createState() => _ConfessionFormSheetState();
+  ConsumerState<ConfessionFormSheet> createState() =>
+      _ConfessionFormSheetState();
 }
 
 class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
@@ -39,10 +42,16 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
     if (widget.confessionToEdit != null) {
       final date = RenovoDateUtils.normalizeDate(widget.confessionToEdit!.date);
       _selectedDate = date.isAfter(today) ? today : date;
-      _parishController = TextEditingController(text: widget.confessionToEdit!.parish);
-      _notesController = TextEditingController(text: widget.confessionToEdit!.notes ?? '');
+      _parishController = TextEditingController(
+        text: widget.confessionToEdit!.parish,
+      );
+      _notesController = TextEditingController(
+        text: widget.confessionToEdit!.notes ?? '',
+      );
     } else {
-      final date = RenovoDateUtils.normalizeDate(widget.initialDate ?? DateTime.now());
+      final date = RenovoDateUtils.normalizeDate(
+        widget.initialDate ?? DateTime.now(),
+      );
       _selectedDate = date.isAfter(today) ? today : date;
       _parishController = TextEditingController();
       _notesController = TextEditingController();
@@ -61,7 +70,7 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
     final picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate,
-      firstDate: DateTime(2020),
+      firstDate: DateTime(1900),
       lastDate: today,
       locale: const Locale('fr', 'FR'),
     );
@@ -77,7 +86,9 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
 
     setState(() => _isSaving = true);
     final parish = _parishController.text.trim();
-    final notes = _notesController.text.trim().isEmpty ? null : _notesController.text.trim();
+    final notes = _notesController.text.trim().isEmpty
+        ? null
+        : _notesController.text.trim();
     var writeStatus = ConfessionWriteStatus.completed;
 
     try {
@@ -92,12 +103,8 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
             .updateConfession(updated);
       } else {
         writeStatus = await ref
-            .read(confessionsProvider.notifier)
-            .addConfession(
-              date: _selectedDate,
-              parish: parish,
-              notes: notes,
-            );
+            .read(confessionScheduleProvider.notifier)
+            .recordConfession(_selectedDate, parish: parish, notes: notes);
       }
 
       if (mounted) {
@@ -131,13 +138,19 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final surfaceContainer = isDark ? AppTheme.darkSurfaceContainer : AppTheme.lightSurfaceContainer;
+    final surfaceContainer = isDark
+        ? AppTheme.darkSurfaceContainer
+        : AppTheme.lightSurfaceContainer;
     final outlineColor = isDark ? AppTheme.darkOutline : AppTheme.lightOutline;
     final onSurface = isDark ? AppTheme.darkOnSurface : AppTheme.lightOnSurface;
-    final onSurfaceVariant = isDark ? AppTheme.darkOnSurfaceVariant : AppTheme.lightOnSurfaceVariant;
+    final onSurfaceVariant = isDark
+        ? AppTheme.darkOnSurfaceVariant
+        : AppTheme.lightOnSurfaceVariant;
     final primaryColor = isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary;
     final onPrimary = isDark ? AppTheme.darkOnPrimary : AppTheme.lightOnPrimary;
-    final surfaceLow = isDark ? AppTheme.darkSurfaceContainerLow : AppTheme.lightSurfaceContainerLow;
+    final surfaceLow = isDark
+        ? AppTheme.darkSurfaceContainerLow
+        : AppTheme.lightSurfaceContainerLow;
 
     final parishesAsync = ref.watch(parishesProvider);
     final existingParishes = parishesAsync.asData?.value ?? [];
@@ -193,7 +206,9 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      isEditing ? 'Modifier la confession' : 'Nouvelle confession',
+                      isEditing
+                          ? 'Modifier la confession'
+                          : 'Nouvelle confession',
                       style: GoogleFonts.lora(
                         fontSize: 22,
                         fontWeight: FontWeight.w600,
@@ -240,9 +255,14 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                     onTap: _pickDate,
                     borderRadius: BorderRadius.circular(9999),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
-                        color: isDark ? AppTheme.darkSurface : AppTheme.lightSurface,
+                        color: isDark
+                            ? AppTheme.darkSurface
+                            : AppTheme.lightSurface,
                         borderRadius: BorderRadius.circular(9999),
                         border: Border.all(color: outlineColor, width: 1),
                       ),
@@ -311,10 +331,15 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                       },
                       borderRadius: BorderRadius.circular(9999),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? (isDark ? AppTheme.darkPrimaryContainer : AppTheme.lightPrimaryContainer)
+                              ? (isDark
+                                    ? AppTheme.darkPrimaryContainer
+                                    : AppTheme.lightPrimaryContainer)
                               : surfaceLow,
                           borderRadius: BorderRadius.circular(9999),
                           border: Border.all(
@@ -329,7 +354,9 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                             fontWeight: FontWeight.w500,
                             letterSpacing: 0.2,
                             color: isSelected
-                                ? (isDark ? AppTheme.darkOnPrimaryContainer : AppTheme.lightOnPrimaryContainer)
+                                ? (isDark
+                                      ? AppTheme.darkOnPrimaryContainer
+                                      : AppTheme.lightOnPrimaryContainer)
                                 : onSurface,
                           ),
                         ),
@@ -380,7 +407,9 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    onPressed: _isSaving || isSelectedDateInFuture ? null : _save,
+                    onPressed: _isSaving || isSelectedDateInFuture
+                        ? null
+                        : _save,
                     child: _isSaving
                         ? SizedBox(
                             height: 20,
@@ -391,7 +420,7 @@ class _ConfessionFormSheetState extends ConsumerState<ConfessionFormSheet> {
                             ),
                           )
                         : Text(
-                            isEditing ? 'Mettre à jour' : 'Enregistrer',
+                            isEditing ? 'Mettre à jour' : 'Marquer effectuée',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,

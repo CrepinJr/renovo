@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sanctuaire paisible avec vitrail et silhouette en prière">
+  <rect width="320" height="180" fill="#F2EDE4"/>
+  <rect y="146" width="320" height="34" fill="#E3DACB"/>
+  <rect x="28" y="16" width="26" height="130" fill="#DDD3C2"/>
+  <rect x="266" y="16" width="26" height="130" fill="#DDD3C2"/>
+  <rect x="24" y="14" width="34" height="8" rx="2" fill="#CFC3AE"/>
+  <rect x="262" y="14" width="34" height="8" rx="2" fill="#CFC3AE"/>
+  <path d="M124 114V60C124 40.1177 140.118 24 160 24C179.882 24 196 40.1177 196 60V114H124Z" fill="#2C3E6B"/>
+  <path d="M132 114V61C132 45.536 144.536 33 160 33C175.464 33 188 45.536 188 61V114H132Z" fill="#3D548D"/>
+  <circle cx="160" cy="58" r="14" fill="#C59B27" fill-opacity="0.35" stroke="#C59B27" stroke-width="1.5"/>
+  <path d="M160 40V114M138 66H182" stroke="#E7C873" stroke-width="1.5" stroke-opacity="0.7"/>
+  <polygon points="132,114 188,114 234,162 86,162" fill="#C59B27" fill-opacity="0.18"/>
+  <ellipse cx="160" cy="156" rx="26" ry="5" fill="#2C3E6B" fill-opacity="0.16"/>
+  <circle cx="160" cy="108" r="9" fill="#2C3E6B"/>
+  <path d="M148 120C148 117 153 116 160 116C167 116 172 118 172 124L174 146L144 152L148 120Z" fill="#2C3E6B"/>
+  <path d="M164 123L173 118" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

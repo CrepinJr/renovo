@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/utils/confession_frequency.dart';
 import '../../core/utils/date_utils.dart';
 import '../database/database_helper.dart';
 import '../models/confession.dart';
@@ -13,9 +14,7 @@ enum ConfessionWriteStatus { completed, pending }
 String confessionSignature(Confession confession) => jsonEncode([
   RenovoDateUtils.normalizeDate(confession.date).toIso8601String(),
   confession.parish.trim(),
-  confession.notes?.trim().isNotEmpty == true
-      ? confession.notes!.trim()
-      : null,
+  confession.notes?.trim().isNotEmpty == true ? confession.notes!.trim() : null,
 ]);
 
 void _validateConfessionDate(Confession confession) {
@@ -86,9 +85,7 @@ class LocalConfessionRepository implements ConfessionRepository {
   }
 
   @override
-  Future<ConfessionWriteStatus> updateConfession(
-    Confession confession,
-  ) async {
+  Future<ConfessionWriteStatus> updateConfession(Confession confession) async {
     _validateConfessionDate(confession);
     final id = confession.id;
     if (id == null) {
@@ -99,9 +96,7 @@ class LocalConfessionRepository implements ConfessionRepository {
   }
 
   @override
-  Future<ConfessionWriteStatus> deleteConfession(
-    Confession confession,
-  ) async {
+  Future<ConfessionWriteStatus> deleteConfession(Confession confession) async {
     final id = confession.id;
     if (id == null) {
       throw StateError('A local confession must have an ID before deleting.');
@@ -130,9 +125,7 @@ class FirestoreConfessionRepository implements ConfessionRepository {
       _firestore.collection('users').doc(userId).collection('confessions');
 
   @override
-  Future<List<Confession>> getAllConfessions({
-    bool cacheOnly = false,
-  }) async {
+  Future<List<Confession>> getAllConfessions({bool cacheOnly = false}) async {
     final snapshot = await _confessions.get(
       cacheOnly ? const GetOptions(source: Source.cache) : null,
     );
@@ -157,19 +150,17 @@ class FirestoreConfessionRepository implements ConfessionRepository {
   }
 
   @override
-  Future<ConfessionWriteStatus> insertConfession(
-    Confession confession,
-  ) async {
+  Future<ConfessionWriteStatus> insertConfession(Confession confession) async {
     _validateConfessionDate(confession);
+    await LocalConfessionRepository(databaseHelper: _databaseHelper)
+        .addConfessionsIfAbsent([confession]);
     return _awaitCloudWrite(
       _confessions.doc(_documentId(confession)).set(_toDocument(confession)),
     );
   }
 
   @override
-  Future<ConfessionWriteStatus> updateConfession(
-    Confession confession,
-  ) async {
+  Future<ConfessionWriteStatus> updateConfession(Confession confession) async {
     _validateConfessionDate(confession);
     final oldId = confession.remoteId;
     if (oldId == null) {
@@ -186,9 +177,7 @@ class FirestoreConfessionRepository implements ConfessionRepository {
   }
 
   @override
-  Future<ConfessionWriteStatus> deleteConfession(
-    Confession confession,
-  ) async {
+  Future<ConfessionWriteStatus> deleteConfession(Confession confession) async {
     final remoteId = confession.remoteId;
     if (remoteId == null) {
       throw StateError('A cloud confession must have a document ID to delete.');
@@ -251,10 +240,79 @@ class FirestoreConfessionRepository implements ConfessionRepository {
     }
     await _firestore.waitForPendingWrites();
     await _confessions.get(const GetOptions(source: Source.server));
+    await restoreFromCloud();
     await _databaseHelper.saveSetting(
       _lastSyncSettingKey,
       DateTime.now().toIso8601String(),
     );
+  }
+
+  Future<void> restoreFromCloud() async {
+    final userDocument = await _firestore.collection('users').doc(uid).get();
+    final settings = userDocument.data();
+    if (settings != null) {
+      for (final key in ['frequencyWeeks', 'preferredWeekday']) {
+        final value = settings[key];
+        if (value is int) {
+          await _databaseHelper.saveSetting(
+            key == 'frequencyWeeks'
+                ? ConfessionFrequency.preferenceKey
+                : 'preferred_weekday',
+            value.toString(),
+          );
+        }
+      }
+      if (settings.containsKey('activeConfessionDate')) {
+        final activeDate = settings['activeConfessionDate'];
+        await _databaseHelper.saveSetting(
+          'active_confession_date',
+          activeDate is String ? activeDate : '',
+        );
+      }
+      final isManual = settings['activeConfessionIsManual'];
+      if (isManual is bool) {
+        await _databaseHelper.saveSetting(
+          'active_confession_is_manual',
+          isManual.toString(),
+        );
+      }
+      final dismissed = settings['welcomeCardDismissed'];
+      if (dismissed is bool) {
+        await _databaseHelper.saveSetting(
+          'welcome_card_dismissed',
+          dismissed.toString(),
+        );
+      }
+    }
+
+    final remoteConfessions = await getAllConfessions();
+    await LocalConfessionRepository(databaseHelper: _databaseHelper)
+        .addConfessionsIfAbsent(remoteConfessions);
+
+    final storedWeeks = await _databaseHelper.getSetting(
+      ConfessionFrequency.preferenceKey,
+    );
+    final storedWeekday = await _databaseHelper.getSetting('preferred_weekday');
+    final storedDate = await _databaseHelper.getSetting(
+      'active_confession_date',
+    );
+    final storedManual = await _databaseHelper.getSetting(
+      'active_confession_is_manual',
+    );
+    final storedWelcomeDismissed = await _databaseHelper.getSetting(
+      'welcome_card_dismissed',
+    );
+    await _firestore.collection('users').doc(uid).set({
+      'frequencyWeeks':
+          int.tryParse(storedWeeks ?? '') ?? ConfessionFrequency.defaultWeeks,
+      'preferredWeekday':
+          int.tryParse(storedWeekday ?? '') ?? DateTime.saturday,
+      'activeConfessionDate': storedDate == null || storedDate.isEmpty
+          ? null
+          : storedDate,
+      'activeConfessionIsManual': storedManual == 'true',
+      'welcomeCardDismissed': storedWelcomeDismissed == 'true',
+    }, SetOptions(merge: true));
   }
 
   Future<DateTime?> getLastSyncedAt() async {

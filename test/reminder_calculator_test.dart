@@ -71,4 +71,13 @@ void main() {
       lessThanOrEqualTo(50),
     );
   });
+
+  test('uses the configured weekday in the one-week reminder', () {
+    final reminder = NotificationService.reminderContentFor(
+      ReminderMilestone.weekBefore,
+      preferredWeekday: DateTime.wednesday,
+    );
+
+    expect(reminder.body, 'Préparez votre cœur pour mercredi prochain.');
+  });
 }

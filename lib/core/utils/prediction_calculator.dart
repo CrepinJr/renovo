@@ -2,23 +2,24 @@ import 'date_utils.dart';
 
 enum PredictionStatus { upcoming, missed, completed }
 
-/// Strategy for Saturday alignment if the calculated target is not a Saturday.
-enum SaturdayAlignmentMode {
-  /// Aligns to the closest Saturday (e.g. Wednesday -> Saturday +3d, Sunday -> Saturday -1d).
+/// Strategy for weekday alignment if the calculated target is not preferred.
+enum WeekdayAlignmentMode {
+  /// Aligns to the closest preferred day.
   closest,
 
-  /// Aligns to the upcoming Saturday (e.g. Wednesday -> Saturday +3d, Sunday -> next Saturday +6d).
+  /// Aligns forward to the next preferred day.
   upcoming,
 }
+
+typedef SaturdayAlignmentMode = WeekdayAlignmentMode;
 
 /// Pure and unit-testable algorithm for calculating upcoming confession dates.
 ///
 /// Rules:
 /// 1. Takes the latest effective confession date as the reference.
 /// 2. Projects forward by adding the configured number of weeks.
-/// 3. Aligns the first projection to Saturday if not already a Saturday.
-/// 4. Repeats the configured interval from that Saturday forward for 6 months.
-/// 5. Every generated predicted date is strictly guaranteed to fall on a Saturday (DateTime.saturday).
+/// 3. Aligns the first projection to the preferred weekday.
+/// 4. Repeats the configured interval from that weekday forward for 6 months.
 class PredictionCalculator {
   PredictionCalculator._();
 
@@ -29,55 +30,56 @@ class PredictionCalculator {
   /// Default projection horizon in months.
   static const int defaultHorizonMonths = 6;
 
-  /// Aligns any given date to a Saturday.
-  ///
-  /// - If [date] is already Saturday ([DateTime.saturday]), it returns [date].
-  /// - In [SaturdayAlignmentMode.closest]:
-  ///   - Monday: -2 days (previous Saturday)
-  ///   - Tuesday: -3 days (previous Saturday)
-  ///   - Wednesday: +3 days (Saturday of this week)
-  ///   - Thursday: +2 days (Saturday of this week)
-  ///   - Friday: +1 day (Saturday of this week)
-  ///   - Sunday: -1 day (closest Saturday)
-  /// - In [SaturdayAlignmentMode.upcoming]:
-  ///   - Moves forward to the next Saturday (0 to 6 days).
-  static DateTime alignToSaturday(
+  /// Aligns a date to [preferredWeekday] using the selected alignment mode.
+  static DateTime alignToWeekday(
     DateTime date, {
-    SaturdayAlignmentMode mode = SaturdayAlignmentMode.closest,
+    required int preferredWeekday,
+    WeekdayAlignmentMode mode = WeekdayAlignmentMode.closest,
   }) {
+    if (preferredWeekday < DateTime.monday ||
+        preferredWeekday > DateTime.sunday) {
+      throw ArgumentError.value(
+        preferredWeekday,
+        'preferredWeekday',
+        'Le jour préféré doit être compris entre 1 et 7.',
+      );
+    }
     final normalized = RenovoDateUtils.normalizeDate(date);
-    final weekday = normalized.weekday;
+    final daysToTarget = (preferredWeekday - normalized.weekday + 7) % 7;
 
-    if (weekday == DateTime.saturday) {
+    if (daysToTarget == 0) {
       return normalized;
     }
 
-    if (mode == SaturdayAlignmentMode.upcoming) {
-      final daysForward = (DateTime.saturday - weekday + 7) % 7;
-      return normalized.add(Duration(days: daysForward));
+    if (mode == WeekdayAlignmentMode.upcoming) {
+      return normalized.add(Duration(days: daysToTarget));
     }
 
-    // Closest Saturday logic
-    final daysBack = (weekday - DateTime.saturday + 7) % 7;
-    final daysForward = (DateTime.saturday - weekday + 7) % 7;
-
-    if (daysForward <= daysBack) {
-      return normalized.add(Duration(days: daysForward));
+    final daysBack = 7 - daysToTarget;
+    if (daysToTarget <= daysBack) {
+      return normalized.add(Duration(days: daysToTarget));
     } else {
       return normalized.subtract(Duration(days: daysBack));
     }
   }
 
+  /// Backwards-compatible Saturday helper.
+  static DateTime alignToSaturday(
+    DateTime date, {
+    WeekdayAlignmentMode mode = WeekdayAlignmentMode.closest,
+  }) => alignToWeekday(date, preferredWeekday: DateTime.saturday, mode: mode);
+
   /// Calculates predicted confession dates for the next [monthsAhead] months
   /// based on [latestConfessionDate].
   ///
   /// Returns an empty list if [latestConfessionDate] is null.
-  /// Guarantees that every date in the returned list has `date.weekday == DateTime.saturday`.
+  /// Every generated date lands on [preferredWeekday].
   static List<DateTime> calculatePredictions({
     required DateTime? latestConfessionDate,
     int monthsAhead = defaultHorizonMonths,
     int cycleWeeks = defaultCycleWeeks,
-    SaturdayAlignmentMode alignmentMode = SaturdayAlignmentMode.closest,
+    int preferredWeekday = DateTime.saturday,
+    WeekdayAlignmentMode alignmentMode = WeekdayAlignmentMode.closest,
     DateTime? now,
   }) {
     if (cycleWeeks < 1 || cycleWeeks > 12) {
@@ -85,6 +87,14 @@ class PredictionCalculator {
         cycleWeeks,
         'cycleWeeks',
         'Cycle must be between 1 and 12 weeks.',
+      );
+    }
+    if (preferredWeekday < DateTime.monday ||
+        preferredWeekday > DateTime.sunday) {
+      throw ArgumentError.value(
+        preferredWeekday,
+        'preferredWeekday',
+        'Le jour préféré doit être compris entre 1 et 7.',
       );
     }
     if (latestConfessionDate == null) {
@@ -117,21 +127,23 @@ class PredictionCalculator {
     // 1. Calculate the first target using the configured interval.
     final firstRawTarget = normalizedLatest.add(cycleDuration);
 
-    // 2. Align to Saturday
-    var currentSaturday = alignToSaturday(firstRawTarget, mode: alignmentMode);
+    // 2. Align to the preferred weekday.
+    var currentTarget = alignToWeekday(
+      firstRawTarget,
+      preferredWeekday: preferredWeekday,
+      mode: alignmentMode,
+    );
 
     // If alignment lands on or before the latest confession date, advance by
     // the configured interval.
-    while (!currentSaturday.isAfter(normalizedLatest)) {
-      currentSaturday = currentSaturday.add(cycleDuration);
+    while (!currentTarget.isAfter(normalizedLatest)) {
+      currentTarget = currentTarget.add(cycleDuration);
     }
 
-    // 3. Repeat the interval from this Saturday for the entire horizon.
-    while (!currentSaturday.isAfter(horizonEnd)) {
-      predictions.add(currentSaturday);
-      // Since each interval is a multiple of 7 days,
-      // strictly guarantees that all subsequent dates are also Saturdays.
-      currentSaturday = currentSaturday.add(cycleDuration);
+    // 3. Repeat the interval from this preferred weekday for the horizon.
+    while (!currentTarget.isAfter(horizonEnd)) {
+      predictions.add(currentTarget);
+      currentTarget = currentTarget.add(cycleDuration);
     }
 
     return predictions;

@@ -15,7 +15,7 @@ class AppTheme {
   static const Color sageTint = Color(0xFFE8F3EE);
   static const Color onSageTint = Color(0xFF003824);
 
-  static const Color antiqueGold = Color(0xFFD49A3A);
+  static const Color antiqueGold = Color(0xFFC59B27);
   static const Color onAntiqueGold = Color(0xFF281800);
   static const Color goldTint = Color(0xFFFFEEDB);
   static const Color onGoldTint = Color(0xFF442C00);

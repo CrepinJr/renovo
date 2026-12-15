@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "title": "1. Les conditions pour se confesser",
+      "shortTitle": "1. Conditions",
+      "illustration": "assets/illustrations/kit_step_1_conditions.svg",
+      "groups": [
+        {
+          "title": "Pour pouvoir se confesser, il est nécessaire :",
+          "items": [
+            "Être baptisé catholique.",
+            "Avoir une vie cohérente du point de vue des autres sacrements."
+          ]
+        },
+        {
+          "title": "Pour recevoir l'absolution (le pardon de Dieu), il est nécessaire :",
+          "items": [
+            "Reconnaître et regretter son péché.",
+            "Prendre la résolution de le réparer si possible et, avec l'aide de Dieu, de ne plus recommencer.",
+            "Prendre la résolution d'accomplir la pénitence imposée par le confesseur."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Préparer sa confession",
+      "shortTitle": "2. Préparation",
+      "illustration": "assets/illustrations/kit_step_2_preparation.svg",
+      "intro": "Deux étapes doivent précéder la confession :",
+      "numberedItems": [
+        "Se mettre devant la Parole de Dieu en lisant un passage de la Bible, comme le recommande la réforme du Concile Vatican II. En effet, l'écoute de cette Parole nous révèle l'amour de Dieu et, en même temps, notre propre péché.",
+        "Faire son examen de conscience."
+      ]
+    },
+    {
+      "title": "3. Examen de conscience",
+      "shortTitle": "3. Examen",
+      "illustration": "assets/illustrations/kit_step_3_examen.svg",
+      "intro": "Il y a des manières très diverses de faire son examen de conscience :",
+      "bulletItems": [
+        "Partir du texte des Béatitudes ou d'un texte de l'Évangile qui nous a touché.",
+        "Chercher ses péchés à partir des commandements de Dieu et de l'Église ou de la liste des péchés capitaux.",
+        "Repartir des Dix Commandements, par lesquels Dieu nous a fait connaître sa volonté pour guider notre vie morale.",
+        "Identifier les péchés commis par pensée, par parole, par action et par omission."
+      ],
+      "callout": "L'examen de conscience est une prière quotidienne qui ne consiste pas uniquement à lister les péchés commis, mais à nous faire ressentir le regret d'avoir péché."
+    },
+    {
+      "title": "4. Le déroulement de la confession",
+      "shortTitle": "4. Déroulement",
+      "illustration": "assets/illustrations/kit_step_4_deroulement.svg",
+      "intro": "Le sacrement est donné dans un dialogue entre le prêtre et le pénitent. Ne vous encombrez pas de l'inquiétude de suivre le déroulé à la lettre : le prêtre saura vous guider.",
+      "numberedItems": [
+        "À genoux, se signer et dire : « Pardonnez-moi mon Père, car j'ai péché. Je ne me suis pas confessé depuis… », puis énoncer ses péchés de manière claire, simple et brève sans en cacher, ni entrer dans les détails.",
+        "Écouter le prêtre qui revient sur certaines paroles, donne des conseils spirituels et encourage à réajuster sa vie.",
+        "Dire l'acte de « contrition » (regret de ses péchés), généralement affiché dans le confessionnal.",
+        "Accueillir l'invitation du confesseur à un acte de conversion concret ou à une prière (« pénitence ») et s'engager à l'accomplir au plus vite.",
+        "Recevoir l'absolution donnée par le prêtre au Nom de Dieu avec la formule autorisée par l'Église.",
+        "Une fois sorti du confessionnal, prendre un temps de prière pour rendre grâce à Dieu."
+      ]
+    }
+  ]
+}

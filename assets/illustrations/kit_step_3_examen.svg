@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recueillement devant une croix dorée à la lueur d'une bougie">
+  <rect width="320" height="180" fill="#232B42"/>
+  <path d="M196 150V66C196 48.3269 210.327 34 228 34C245.673 34 260 48.3269 260 66V150H196Z" fill="#2C3E6B"/>
+  <circle cx="228" cy="70" r="24" fill="#C59B27" fill-opacity="0.2"/>
+  <path d="M228 50V92M212 66H244" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round"/>
+  <rect y="148" width="320" height="32" fill="#1A2033"/>
+  <rect x="170" y="128" width="12" height="20" rx="2" fill="#FAF8F5"/>
+  <path d="M176 114C176 114 180 120 180 123C180 125.2 178.2 127 176 127C173.8 127 172 125.2 172 123C172 120 176 114 176 114Z" fill="#C59B27"/>
+  <circle cx="108" cy="96" r="11" fill="#E3DACB"/>
+  <path d="M90 148L95 116C96 111 101 109 108 109C115 109 120 111 121 116L126 148H90Z" fill="#8C3B4A"/>
+  <path d="M116 124L129 114" stroke="#E3DACB" stroke-width="3" stroke-linecap="round"/>
+</svg>

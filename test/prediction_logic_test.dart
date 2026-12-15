@@ -87,6 +87,24 @@ void main() {
       },
     );
 
+    test('Aligne les occurrences sur le jour ISO préféré choisi', () {
+      final friday = DateTime(2026, 11, 20);
+      final predictions = PredictionCalculator.calculatePredictions(
+        latestConfessionDate: friday,
+        cycleWeeks: 3,
+        preferredWeekday: DateTime.wednesday,
+      );
+
+      expect(predictions, isNotEmpty);
+      expect(predictions.first.weekday, DateTime.wednesday);
+      expect(predictions.first, DateTime(2026, 12, 9));
+      expect(predictions[1], DateTime(2026, 12, 30));
+      expect(
+        predictions.every((date) => date.weekday == DateTime.wednesday),
+        isTrue,
+      );
+    });
+
     test('Confession un Samedi : +21 jours retombe exactement un Samedi', () {
       // 21 Novembre 2026 est un Samedi (DateTime.saturday)
       final saturday = DateTime(2026, 11, 21);

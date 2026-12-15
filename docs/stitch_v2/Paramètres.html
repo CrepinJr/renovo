@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Renovo — Paramètres</title>
+  <title>Renovo — Paramètres (Rythme &amp; Jours)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -121,232 +121,219 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter ease-surface-enter">
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-between px-page-margin pt-gutter-lg pb-section gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col px-page-margin pt-gutter-lg pb-section gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <div class="flex flex-col gap-gutter-lg">
-      <!-- Header -->
-      <header class="flex items-center gap-gutter-sm pt-gutter-xs">
-        <a href="../home/AccueilCalendrier.html" aria-label="Retour au calendrier" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-        </a>
-        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
-          Paramètres
-        </h1>
-      </header>
+    <!-- Header -->
+    <header class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <a href="../home-active/AccueilProchaineConfession.html" aria-label="Retour à l&#39;accueil" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+        Paramètres
+      </h1>
+    </header>
 
-      <!-- Main Settings Cards -->
-      <main class="flex flex-col gap-gutter-lg">
+    <main class="flex flex-col gap-gutter-lg">
 
-        <!-- CARTE 1 : RYTHME DE CONFESSION -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
-          <header class="flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">
-              Rythme de confession
-            </h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
-              Définissez l&#39;intervalle souhaité entre deux confessions.
-            </p>
-          </header>
+      <!-- SECTION 1 : RYTHME DE CONFESSION -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">
+          Rythme de confession
+        </h2>
 
-          <!-- Quick-select Chip Grid -->
-          <div id="rhythm-chips" class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Intervalle rapide">
-            <button type="button" data-weeks="1" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">1 sem.</span>
-            </button>
-            <button type="button" data-weeks="2" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">2 sem.</span>
-            </button>
-            <button type="button" data-weeks="3" aria-checked="true" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-antique-gold text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">3 sem. (Recommandé)</span>
-            </button>
-            <button type="button" data-weeks="4" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">4 sem.</span>
-            </button>
-            <button type="button" data-weeks="6" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">6 sem.</span>
-            </button>
-            <button type="button" data-weeks="8" class="rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">8 sem.</span>
-            </button>
-          </div>
-
-          <!-- Fine Stepper (- / +) -->
+        <!-- Frequency Stepper (1 to 12 weeks) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+            Fréquence souhaitée
+          </span>
           <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline">
-            <button id="rhythm-minus" type="button" aria-label="Réduire d&#39;une semaine" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+            <button id="freq-minus" type="button" aria-label="Réduire d&#39;une semaine" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-title text-title-md hover:border-light-primary dark:hover:border-dark-primary">
               <span data-design-text-token="title-md">−</span>
             </button>
-            <span id="rhythm-stepper-label" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums text-center" data-design-text-token="label-md">
-              Toutes les 3 semaines (21 jours)
+            <span id="freq-label" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">
+              Toutes les 3 semaines
             </span>
-            <button id="rhythm-plus" type="button" aria-label="Augmenter d&#39;une semaine" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
+            <button id="freq-plus" type="button" aria-label="Augmenter d&#39;une semaine" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-title text-title-md hover:border-light-primary dark:hover:border-dark-primary">
               <span data-design-text-token="title-md">+</span>
             </button>
           </div>
-        </article>
+        </div>
 
-        <!-- CARTE 2 : RAPPELS & NOTIFICATIONS -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
-          <header class="flex items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-[20px] text-liturgical-indigo dark:text-dark-primary shrink-0" aria-hidden="true">notifications</span>
-              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">
-                Rappels &amp; Notifications
-              </h2>
-            </div>
-            <button id="reminders-switch" type="button" role="switch" aria-checked="true" aria-label="Activer les rappels" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-liturgical-indigo transition-colors duration-state-change ease-state-change">
-              <span id="reminders-switch-thumb" aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container dark:bg-dark-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
+        <!-- Preferred Day of the Week Selector -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+            Jour préféré de la semaine
+          </span>
+          <div id="day-chips" class="grid grid-cols-7 gap-gutter-xs" role="radiogroup" aria-label="Jour préféré de la semaine">
+            <button type="button" data-day="1" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Lun</span>
             </button>
-          </header>
-
-          <!-- Reminder Time Row -->
-          <button id="reminder-time-btn" type="button" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary">
-            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
-              Heure des rappels
-            </span>
-            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline font-label text-label-md text-liturgical-indigo dark:text-dark-primary tabular-nums">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
-              <span id="reminder-time-label" data-design-text-token="label-md">09:00</span>
-            </span>
-          </button>
-
-          <!-- Summary Lines with Colored Bullets -->
-          <div class="flex flex-col gap-gutter-xs px-gutter-xs">
-            <div class="flex items-start gap-gutter-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
-              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
-                Avant l&#39;échéance : <span class="text-light-on-surface dark:text-dark-on-surface font-medium">7 jours • 3 jours • 24h avant</span>
-              </p>
-            </div>
-            <div class="flex items-start gap-gutter-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant/60 dark:bg-dark-on-surface-variant/60 mt-2 shrink-0" aria-hidden="true"></span>
-              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
-                Après l&#39;échéance : <span class="text-light-on-surface dark:text-dark-on-surface font-medium">24h • 72h après</span> (puis marquée non effectuée)
-              </p>
-            </div>
+            <button type="button" data-day="2" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Mar</span>
+            </button>
+            <button type="button" data-day="3" aria-checked="true" class="day-chip h-9 rounded-full bg-liturgical-indigo text-on-liturgical-indigo border border-liturgical-indigo font-label text-label-sm">
+              <span data-design-text-token="label-sm">Mer</span>
+            </button>
+            <button type="button" data-day="4" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Jeu</span>
+            </button>
+            <button type="button" data-day="5" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Ven</span>
+            </button>
+            <button type="button" data-day="6" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Sam</span>
+            </button>
+            <button type="button" data-day="0" class="day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Dim</span>
+            </button>
           </div>
-        </article>
+        </div>
 
-        <!-- CARTE 3 : APPARENCE -->
-        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <!-- Live Preview Banner -->
+        <div class="rounded-lg bg-gold-tint text-on-gold-tint px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-antique-gold mt-0.5 shrink-0" aria-hidden="true">event_upcoming</span>
+          <p id="preview-banner" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+            Prochaine échéance automatique : <strong class="font-semibold">Mercredi 13 janvier 2027</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- SECTION 2 : RAPPELS ET NOTIFICATIONS -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-liturgical-indigo dark:text-dark-primary" aria-hidden="true">notifications</span>
           <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">
-            Apparence
+            Rappels et notifications
           </h2>
+        </header>
 
-          <div class="grid grid-cols-3 p-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline gap-gutter-xs" role="radiogroup" aria-label="Thème de l&#39;application">
-            <button type="button" data-theme="system" class="theme-seg-btn py-gutter-sm rounded-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">Système</span>
-            </button>
-            <button type="button" data-theme="light" aria-checked="true" class="theme-seg-btn py-gutter-sm rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">Clair</span>
-            </button>
-            <button type="button" data-theme="dark" class="theme-seg-btn py-gutter-sm rounded-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">Sombre</span>
+        <div class="flex flex-col divide-y divide-light-outline dark:divide-dark-outline">
+          <!-- J-7 -->
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">J-7 (7 jours avant)</span>
+            <button type="button" role="switch" aria-checked="true" class="notif-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-liturgical-indigo transition-colors duration-state-change ease-state-change">
+              <span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
             </button>
           </div>
-        </article>
+          <!-- J-3 -->
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">J-3 (3 jours avant)</span>
+            <button type="button" role="switch" aria-checked="true" class="notif-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-liturgical-indigo transition-colors duration-state-change ease-state-change">
+              <span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
+            </button>
+          </div>
+          <!-- J-24h -->
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">J-24h (la veille)</span>
+            <button type="button" role="switch" aria-checked="true" class="notif-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-liturgical-indigo transition-colors duration-state-change ease-state-change">
+              <span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
+            </button>
+          </div>
+          <!-- J+24h -->
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">J+24h (24h après)</span>
+            <button type="button" role="switch" aria-checked="true" class="notif-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-liturgical-indigo transition-colors duration-state-change ease-state-change">
+              <span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-5"></span>
+            </button>
+          </div>
+          <!-- J+72h -->
+          <div class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">J+72h (72h après)</span>
+            <button type="button" role="switch" aria-checked="false" class="notif-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-outline dark:bg-dark-outline transition-colors duration-state-change ease-state-change">
+              <span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container shadow-sm transition-transform duration-state-change ease-state-change translate-x-0"></span>
+            </button>
+          </div>
+        </div>
+      </article>
 
-      </main>
-    </div>
+      <!-- SECTION 3 : COMPTE & SAUVEGARDE CLOUD -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">
+            Compte &amp; Sauvegarde Cloud
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Sauvegardez et restaurez vos confessions en toute confidentialité sur tous vos appareils.
+          </p>
+        </div>
 
-    <!-- Discreet Footer -->
-    <footer class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-md">
-      <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
-        Renovo • Version 2.1.0
-      </p>
-      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
-        Données privées synchronisées sur votre compte
-      </p>
-    </footer>
+        <a href="../account-sync/AccountCloudBackup.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-liturgical-indigo text-on-liturgical-indigo font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_sync</span>
+          <span data-design-text-token="label-lg">Se connecter / Synchroniser</span>
+        </a>
+      </article>
 
+    </main>
   </div>
 
   <script>
     (function () {
-      const root = document.documentElement;
-      const activeChipCls = 'rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container border border-antique-gold text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change';
-      const inactiveChipCls = 'rhythm-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+      try {
+        if (localStorage.getItem('renovo-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
 
       let weeks = 3;
-      const chips = document.querySelectorAll('.rhythm-chip');
-      const stepperLabel = document.getElementById('rhythm-stepper-label');
+      let preferredDay = 3; // Mercredi
+      const DAYS_FULL = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+      const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-      function updateRhythm() {
-        const days = weeks * 7;
-        stepperLabel.textContent = weeks === 1
-          ? 'Toutes les 1 semaine (7 jours)'
-          : 'Toutes les ' + weeks + ' semaines (' + days + ' jours)';
-        chips.forEach(function (c) {
-          const w = Number(c.getAttribute('data-weeks'));
-          c.className = w === weeks ? activeChipCls : inactiveChipCls;
-          c.setAttribute('aria-checked', w === weeks ? 'true' : 'false');
-        });
+      const freqLabel = document.getElementById('freq-label');
+      const previewBanner = document.getElementById('preview-banner');
+      const dayChips = document.querySelectorAll('.day-chip');
+
+      const activeDayCls = 'day-chip h-9 rounded-full bg-liturgical-indigo text-on-liturgical-indigo border border-liturgical-indigo font-label text-label-sm';
+      const inactiveDayCls = 'day-chip h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm';
+
+      function updatePreview() {
+        freqLabel.textContent = weeks === 1 ? 'Chaque semaine' : 'Toutes les ' + weeks + ' semaines';
+        const base = new Date(2026, 11, 23); // Dec 23, 2026
+        base.setDate(base.getDate() + weeks * 7);
+        const diff = (preferredDay - base.getDay() + 7) % 7;
+        base.setDate(base.getDate() + diff);
+        const formatted = DAYS_FULL[base.getDay()] + ' ' + base.getDate() + ' ' + MONTHS_FR[base.getMonth()] + ' ' + base.getFullYear();
+        previewBanner.innerHTML = 'Prochaine échéance automatique : <strong class="font-semibold">' + formatted + '</strong>';
       }
 
-      chips.forEach(function (c) {
-        c.addEventListener('click', function () {
-          weeks = Number(c.getAttribute('data-weeks'));
-          updateRhythm();
+      document.getElementById('freq-minus').addEventListener('click', function () {
+        if (weeks > 1) { weeks--; updatePreview(); }
+      });
+      document.getElementById('freq-plus').addEventListener('click', function () {
+        if (weeks < 12) { weeks++; updatePreview(); }
+      });
+
+      dayChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          preferredDay = Number(chip.getAttribute('data-day'));
+          dayChips.forEach(function (c) {
+            const match = Number(c.getAttribute('data-day')) === preferredDay;
+            c.className = match ? activeDayCls : inactiveDayCls;
+            c.setAttribute('aria-checked', match ? 'true' : 'false');
+          });
+          updatePreview();
         });
       });
 
-      document.getElementById('rhythm-minus').addEventListener('click', function () {
-        if (weeks > 1) { weeks--; updateRhythm(); }
-      });
-      document.getElementById('rhythm-plus').addEventListener('click', function () {
-        if (weeks < 12) { weeks++; updateRhythm(); }
-      });
-
-      const remindersSwitch = document.getElementById('reminders-switch');
-      const remindersThumb = document.getElementById('reminders-switch-thumb');
-      let remindersEnabled = true;
-
-      remindersSwitch.addEventListener('click', function () {
-        remindersEnabled = !remindersEnabled;
-        remindersSwitch.setAttribute('aria-checked', remindersEnabled ? 'true' : 'false');
-        if (remindersEnabled) {
-          remindersSwitch.classList.remove('bg-light-outline', 'dark:bg-dark-outline');
-          remindersSwitch.classList.add('bg-liturgical-indigo');
-          remindersThumb.classList.remove('translate-x-0');
-          remindersThumb.classList.add('translate-x-5');
-        } else {
-          remindersSwitch.classList.remove('bg-liturgical-indigo');
-          remindersSwitch.classList.add('bg-light-outline', 'dark:bg-dark-outline');
-          remindersThumb.classList.remove('translate-x-5');
-          remindersThumb.classList.add('translate-x-0');
-        }
-      });
-
-      const reminderTimes = ['09:00', '18:00', '20:00', '08:00'];
-      let timeIdx = 0;
-      document.getElementById('reminder-time-btn').addEventListener('click', function () {
-        timeIdx = (timeIdx + 1) % reminderTimes.length;
-        document.getElementById('reminder-time-label').textContent = reminderTimes[timeIdx];
-      });
-
-      const segBtns = document.querySelectorAll('.theme-seg-btn');
-      const activeSegCls = 'theme-seg-btn py-gutter-sm rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change';
-      const inactiveSegCls = 'theme-seg-btn py-gutter-sm rounded-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change';
-
-      function setThemeChoice(choice) {
-        segBtns.forEach(function (btn) {
-          const match = btn.getAttribute('data-theme') === choice;
-          btn.className = match ? activeSegCls : inactiveSegCls;
-          btn.setAttribute('aria-checked', match ? 'true' : 'false');
-        });
-        const isDark = choice === 'dark' || (choice === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        root.classList.toggle('dark', isDark);
-        try { localStorage.setItem('renovo-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-      }
-
-      segBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setThemeChoice(btn.getAttribute('data-theme'));
+      document.querySelectorAll('.notif-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const isOn = sw.getAttribute('aria-checked') === 'true';
+          const next = !isOn;
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          const thumb = sw.querySelector('span');
+          if (next) {
+            sw.classList.remove('bg-light-outline', 'dark:bg-dark-outline');
+            sw.classList.add('bg-liturgical-indigo');
+            thumb.classList.remove('translate-x-0');
+            thumb.classList.add('translate-x-5');
+          } else {
+            sw.classList.remove('bg-liturgical-indigo');
+            sw.classList.add('bg-light-outline', 'dark:bg-dark-outline');
+            thumb.classList.remove('translate-x-5');
+            thumb.classList.add('translate-x-0');
+          }
         });
       });
-
-      try {
-        if (localStorage.getItem('renovo-theme') === 'dark') setThemeChoice('dark');
-      } catch (e) {}
     })();
   </script>
 

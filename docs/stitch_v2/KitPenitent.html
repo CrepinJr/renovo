@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renovo — Kit du pénitent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'liturgical-indigo': '#2C3E6B',
+        'on-liturgical-indigo': '#FFFFFF',
+        'sage-emerald': '#2E7D5B',
+        'on-sage-emerald': '#FFFFFF',
+        'sage-tint': '#E8F3EE',
+        'on-sage-tint': '#003824',
+        'antique-gold': '#D49A3A',
+        'on-antique-gold': '#281800',
+        'gold-tint': '#FFEEDB',
+        'on-gold-tint': '#442C00',
+        'alabaster': '#FAF8F5',
+        'obsidian': '#121316',
+        'slate-charcoal': '#1C1E24',
+        'light-primary': '#2C3E6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#021945',
+        'light-surface': '#FAF8F5',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F2F0ED',
+        'light-on-surface': '#1C1B18',
+        'light-on-surface-variant': '#5E5E5C',
+        'light-outline': '#EAE5DC',
+        'light-outline-variant': '#E4E2DF',
+        'dark-primary': '#B4C5FB',
+        'dark-on-primary': '#021945',
+        'dark-primary-container': '#1C2F5B',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-surface': '#121316',
+        'dark-surface-container': '#1C1E24',
+        'dark-surface-container-low': '#191B23',
+        'dark-on-surface': '#F3F1ED',
+        'dark-on-surface-variant': '#ACABA8',
+        'dark-outline': '#2A2D35',
+        'dark-outline-variant': '#2E3038',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter ease-surface-enter">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col px-page-margin pt-gutter-lg pb-section gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <a href="../home/AccueilCalendrierDrawer.html" aria-label="Retour au menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+        Kit du pénitent
+      </h1>
+    </header>
+
+    <!-- Compact Step-Indicator Pill Bar -->
+    <nav aria-label="Étapes du guide" class="flex flex-wrap items-center gap-gutter-xs">
+      <a href="#step-1" data-step="1" class="step-pill px-gutter-sm py-gutter-xs rounded-full bg-liturgical-indigo text-on-liturgical-indigo font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-sm">1. Conditions</span>
+      </a>
+      <a href="#step-2" data-step="2" class="step-pill px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-liturgical-indigo">
+        <span data-design-text-token="label-sm">2. Préparation</span>
+      </a>
+      <a href="#step-3" data-step="3" class="step-pill px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-liturgical-indigo">
+        <span data-design-text-token="label-sm">3. Examen</span>
+      </a>
+      <a href="#step-4" data-step="4" class="step-pill px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-liturgical-indigo">
+        <span data-design-text-token="label-sm">4. Déroulement</span>
+      </a>
+    </nav>
+
+    <main class="flex flex-col gap-gutter-xl">
+
+      <!-- CARD 1: LES CONDITIONS POUR SE CONFESSER -->
+      <article id="step-1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <!-- 16:9 Flat-Vector SVG Illustration: Sanctuary, stained glass, kneeling silhouette -->
+        <div class="w-full aspect-video rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline">
+          <svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sanctuaire paisible avec vitrail et silhouette en prière">
+            <!-- Soft warm stone background -->
+            <rect width="320" height="180" fill="#F2EDE4"></rect>
+            <!-- Sanctuary floor -->
+            <rect y="146" width="320" height="34" fill="#E3DACB"></rect>
+            <!-- Soft stone columns -->
+            <rect x="28" y="16" width="26" height="130" fill="#DDD3C2"></rect>
+            <rect x="266" y="16" width="26" height="130" fill="#DDD3C2"></rect>
+            <rect x="24" y="14" width="34" height="8" rx="2" fill="#CFC3AE"></rect>
+            <rect x="262" y="14" width="34" height="8" rx="2" fill="#CFC3AE"></rect>
+            <!-- Arched stained-glass window -->
+            <path d="M124 114V60C124 40.1177 140.118 24 160 24C179.882 24 196 40.1177 196 60V114H124Z" fill="#2C3E6B"></path>
+            <path d="M132 114V61C132 45.536 144.536 33 160 33C175.464 33 188 45.536 188 61V114H132Z" fill="#3D548D"></path>
+            <!-- Golden window cross & rose -->
+            <circle cx="160" cy="58" r="14" fill="#C59B27" fill-opacity="0.35" stroke="#C59B27" stroke-width="1.5"></circle>
+            <path d="M160 40V114M138 66H182" stroke="#E7C873" stroke-width="1.5" stroke-opacity="0.7"></path>
+            <!-- Warm golden light rays streaming down -->
+            <polygon points="132,114 188,114 234,162 86,162" fill="#C59B27" fill-opacity="0.18"></polygon>
+            <!-- Kneeling silhouette in prayer -->
+            <ellipse cx="160" cy="156" rx="26" ry="5" fill="#2C3E6B" fill-opacity="0.16"></ellipse>
+            <!-- Head & halo -->
+            <circle cx="160" cy="108" r="9" fill="#2C3E6B"></circle>
+            <!-- Kneeling torso & robe -->
+            <path d="M148 120C148 117 153 116 160 116C167 116 172 118 172 124L174 146L144 152L148 120Z" fill="#2C3E6B"></path>
+            <!-- Joined hands -->
+            <path d="M164 123L173 118" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          1. Les conditions pour se confesser
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-liturgical-indigo dark:text-dark-primary" data-design-text-token="title-md">
+              Pour pouvoir se confesser, il est nécessaire :
+            </h3>
+            <ul class="flex flex-col gap-gutter-xs pl-gutter-xs">
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Être baptisé catholique.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Avoir une vie cohérente du point de vue des autres sacrements.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+            <h3 class="font-title text-title-md text-liturgical-indigo dark:text-dark-primary" data-design-text-token="title-md">
+              Pour recevoir l&#39;absolution (le pardon de Dieu), il est nécessaire :
+            </h3>
+            <ul class="flex flex-col gap-gutter-xs pl-gutter-xs">
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Reconnaître et regretter son péché.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Prendre la résolution de le réparer si possible et, avec l&#39;aide de Dieu, de ne plus recommencer.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Prendre la résolution d&#39;accomplir la pénitence imposée par le confesseur.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: PRÉPARER SA CONFESSION -->
+      <article id="step-2" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <!-- 16:9 Flat-Vector SVG Illustration: Open Bible on wooden table beside votive candle -->
+        <div class="w-full aspect-video rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline">
+          <svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bible ouverte sur une table en bois à côté d&#39;une bougie votive">
+            <!-- Warm sanctuary background -->
+            <rect width="320" height="180" fill="#EFE9DF"></rect>
+            <!-- Golden light rays -->
+            <polygon points="236,56 110,0 280,0" fill="#C59B27" fill-opacity="0.14"></polygon>
+            <circle cx="236" cy="56" r="34" fill="#C59B27" fill-opacity="0.16"></circle>
+            <!-- Wooden table -->
+            <rect y="128" width="320" height="52" fill="#8D6A4E"></rect>
+            <rect y="128" width="320" height="5" fill="#73543C"></rect>
+            <!-- Open Bible cover -->
+            <path d="M52 126L82 106H196L216 126H52Z" fill="#2C3E6B"></path>
+            <!-- Open Bible pages -->
+            <path d="M62 121L88 94C112 88 134 92 142 98V121H62Z" fill="#FAF8F5"></path>
+            <path d="M206 121L180 94C156 88 148 92 142 98V121H206Z" fill="#F2EDE4"></path>
+            <line x1="142" y1="98" x2="142" y2="122" stroke="#C59B27" stroke-width="1.5"></line>
+            <!-- Subtle text lines -->
+            <path d="M88 104H130M84 110H130M154 104H188M154 110H192" stroke="#CFC7BA" stroke-width="1.5" stroke-linecap="round"></path>
+            <!-- Votive candle -->
+            <rect x="224" y="84" width="24" height="44" rx="4" fill="#FAF8F5" stroke="#DDD3C2" stroke-width="1.5"></rect>
+            <rect x="224" y="84" width="24" height="8" rx="2" fill="#8C3B4A" fill-opacity="0.75"></rect>
+            <!-- Candle flame -->
+            <path d="M236 58C236 58 243 69 243 74C243 78.4 239.8 81 236 81C232.2 81 229 78.4 229 74C229 69 236 58 236 58Z" fill="#C59B27"></path>
+            <circle cx="236" cy="74" r="3" fill="#FAF8F5"></circle>
+          </svg>
+        </div>
+
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          2. Préparer sa confession
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-title text-title-md text-liturgical-indigo dark:text-dark-primary" data-design-text-token="title-md">
+            Deux étapes doivent précéder la confession :
+          </p>
+
+          <ol class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Se mettre devant la Parole de Dieu en lisant un passage de la Bible, comme le recommande la réforme du Concile Vatican II. En effet, l&#39;écoute de cette Parole nous révèle l&#39;amour de Dieu et, en même temps, notre propre péché.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Faire son examen de conscience.</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- CARD 3: EXAMEN DE CONSCIENCE -->
+      <article id="step-3" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <!-- 16:9 Flat-Vector SVG Illustration: Quiet corner, golden cross, candlelight, person reflecting -->
+        <div class="w-full aspect-video rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline">
+          <svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recueillement devant une croix dorée à la lueur d&#39;une bougie">
+            <rect width="320" height="180" fill="#232B42"></rect>
+            <!-- Soft sanctuary arch niche -->
+            <path d="M196 150V66C196 48.3269 210.327 34 228 34C245.673 34 260 48.3269 260 66V150H196Z" fill="#2C3E6B"></path>
+            <!-- Golden cross & warm halo -->
+            <circle cx="228" cy="70" r="24" fill="#C59B27" fill-opacity="0.2"></circle>
+            <path d="M228 50V92M212 66H244" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round"></path>
+            <!-- Floor -->
+            <rect y="148" width="320" height="32" fill="#1A2033"></rect>
+            <!-- Small candle -->
+            <rect x="170" y="128" width="12" height="20" rx="2" fill="#FAF8F5"></rect>
+            <path d="M176 114C176 114 180 120 180 123C180 125.2 178.2 127 176 127C173.8 127 172 125.2 172 123C172 120 176 114 176 114Z" fill="#C59B27"></path>
+            <!-- Person reflecting peacefully -->
+            <circle cx="108" cy="96" r="11" fill="#E3DACB"></circle>
+            <path d="M90 148L95 116C96 111 101 109 108 109C115 109 120 111 121 116L126 148H90Z" fill="#8C3B4A"></path>
+            <!-- Joined hands -->
+            <path d="M116 124L129 114" stroke="#E3DACB" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          3. Examen de conscience
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-title text-title-md text-liturgical-indigo dark:text-dark-primary" data-design-text-token="title-md">
+            Il y a des manières très diverses de faire son examen de conscience :
+          </p>
+
+          <ul class="flex flex-col gap-gutter-xs pl-gutter-xs">
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Partir du texte des Béatitudes ou d&#39;un texte de l&#39;Évangile qui nous a touché.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Chercher ses péchés à partir des commandements de Dieu et de l&#39;Église ou de la liste des péchés capitaux.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Repartir des Dix Commandements, par lesquels Dieu nous a fait connaître sa volonté pour guider notre vie morale.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-antique-gold mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Identifier les péchés commis par pensée, par parole, par action et par omission.</span>
+            </li>
+          </ul>
+
+          <!-- Highlighted Callout Box -->
+          <div class="rounded-lg bg-gold-tint text-on-gold-tint p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-antique-gold mt-0.5 shrink-0" aria-hidden="true">lightbulb</span>
+            <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+              L&#39;examen de conscience est une prière quotidienne qui ne consiste pas uniquement à lister les péchés commis, mais à nous faire ressentir le regret d&#39;avoir péché.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: LE DÉROULEMENT DE LA CONFESSION -->
+      <article id="step-4" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <!-- 16:9 Flat-Vector SVG Illustration: Confessional screen, crimson curtain, sacred icon, votive candles -->
+        <div class="w-full aspect-video rounded-lg overflow-hidden border border-light-outline dark:border-dark-outline">
+          <svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pénitent agenouillé près du confessionnal avec rideau cramoisi et icône sacrée">
+            <!-- Soft violet-slate stone wall -->
+            <rect width="320" height="180" fill="#43475C"></rect>
+            <rect y="148" width="320" height="32" fill="#323547"></rect>
+            <!-- Small framed sacred icon on wall -->
+            <rect x="44" y="34" width="36" height="46" rx="3" fill="#C59B27"></rect>
+            <rect x="48" y="38" width="28" height="38" rx="1" fill="#2C3E6B"></rect>
+            <circle cx="62" cy="52" r="6" fill="#C59B27" fill-opacity="0.85"></circle>
+            <path d="M54 70C54 63 70 63 70 70" fill="#E3DACB"></path>
+            <!-- Warm wooden confessional structure -->
+            <rect x="172" y="20" width="112" height="128" rx="4" fill="#6F4E37"></rect>
+            <!-- Confessional grille / screen -->
+            <rect x="184" y="38" width="38" height="58" rx="2" fill="#3C2A1E"></rect>
+            <path d="M192 38V96M203 38V96M214 38V96M184 52H222M184 67H222M184 82H222" stroke="#C59B27" stroke-width="1" stroke-opacity="0.55"></path>
+            <!-- Crimson curtain -->
+            <path d="M234 26H278V148H234C239 112 239 62 234 26Z" fill="#7D2938"></path>
+            <!-- Votive candles on small ledge -->
+            <rect x="46" y="128" width="10" height="20" rx="2" fill="#FAF8F5"></rect>
+            <circle cx="51" cy="123" r="3" fill="#C59B27"></circle>
+            <rect x="62" y="132" width="10" height="16" rx="2" fill="#FAF8F5"></rect>
+            <circle cx="67" cy="127" r="3" fill="#C59B27"></circle>
+            <!-- Kneeling penitent beside confessional -->
+            <circle cx="136" cy="96" r="10" fill="#E3DACB"></circle>
+            <path d="M120 144L126 112C127 108 132 106 138 106C144 106 148 109 149 114L154 148H120V144Z" fill="#2C3E6B"></path>
+          </svg>
+        </div>
+
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          4. Le déroulement de la confession
+        </h2>
+
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant italic text-pretty" data-design-text-token="body-md">
+          Le sacrement est donné dans un dialogue entre le prêtre et le pénitent. Ne vous encombrez pas de l&#39;inquiétude de suivre le déroulé à la lettre : le prêtre saura vous guider.
+        </p>
+
+        <ol class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>À genoux, se signer et dire : « Pardonnez-moi mon Père, car j&#39;ai péché. Je ne me suis pas confessé depuis… », puis énoncer ses péchés de manière claire, simple et brève sans en cacher, ni entrer dans les détails.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span>Écouter le prêtre qui revient sur certaines paroles, donne des conseils spirituels et encourage à réajuster sa vie.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>Dire l&#39;acte de « contrition » (regret de ses péchés), généralement affiché dans le confessionnal.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <span>Accueillir l&#39;invitation du confesseur à un acte de conversion concret ou à une prière (« pénitence ») et s&#39;engager à l&#39;accomplir au plus vite.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <span>Recevoir l&#39;absolution donnée par le prêtre au Nom de Dieu avec la formule autorisée par l&#39;Église.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            <span class="w-6 h-6 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0 mt-0.5">6</span>
+            <span>Une fois sorti du confessionnal, prendre un temps de prière pour rendre grâce à Dieu.</span>
+          </li>
+        </ol>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('renovo-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      const pills = document.querySelectorAll('.step-pill');
+      const activeCls = 'step-pill px-gutter-sm py-gutter-xs rounded-full bg-liturgical-indigo text-on-liturgical-indigo font-label text-label-sm transition-colors duration-state-change ease-state-change';
+      const inactiveCls = 'step-pill px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-liturgical-indigo';
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) {
+            p.className = p === pill ? activeCls : inactiveCls;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

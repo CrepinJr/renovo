@@ -8,7 +8,10 @@ import '../core/theme/app_theme.dart';
 import '../data/database/database_helper.dart';
 import '../data/repositories/confession_repository.dart';
 import '../providers/confessions_provider.dart';
+import '../providers/confession_schedule_provider.dart';
+import '../providers/frequency_provider.dart';
 import '../providers/notification_provider.dart';
+import '../providers/preferred_weekday_provider.dart';
 import '../services/auth_service.dart';
 import 'settings_screen.dart';
 import '../widgets/annual_report_section.dart';
@@ -52,6 +55,12 @@ class _AccountCloudBackupScreenState
           ref.invalidate(lastSyncAtProvider(user.uid));
         }
       }
+      await FirestoreConfessionRepository(uid: user.uid).restoreFromCloud();
+      ref.invalidate(confessionsProvider);
+      ref.invalidate(parishesProvider);
+      ref.invalidate(confessionScheduleProvider);
+      ref.invalidate(confessionFrequencyWeeksProvider);
+      ref.invalidate(preferredWeekdayProvider);
     } catch (error) {
       if (mounted) {
         _showMessage('Connexion impossible : $error', isError: true);
@@ -67,6 +76,9 @@ class _AccountCloudBackupScreenState
       await FirestoreConfessionRepository(uid: user.uid).syncNow();
       ref.invalidate(confessionsProvider);
       ref.invalidate(parishesProvider);
+      ref.invalidate(confessionScheduleProvider);
+      ref.invalidate(confessionFrequencyWeeksProvider);
+      ref.invalidate(preferredWeekdayProvider);
       final confessions = await ref.read(confessionsProvider.future);
       final notifications = await ref.read(notificationServiceProvider.future);
       await notifications.rescheduleReminders(confessions: confessions);

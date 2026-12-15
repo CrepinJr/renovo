@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renovo — Planifier ou Reprogrammer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'liturgical-indigo': '#2C3E6B',
+        'on-liturgical-indigo': '#FFFFFF',
+        'sage-emerald': '#2E7D5B',
+        'on-sage-emerald': '#FFFFFF',
+        'sage-tint': '#E8F3EE',
+        'on-sage-tint': '#003824',
+        'antique-gold': '#D49A3A',
+        'on-antique-gold': '#281800',
+        'gold-tint': '#FFEEDB',
+        'on-gold-tint': '#442C00',
+        'alabaster': '#FAF8F5',
+        'obsidian': '#121316',
+        'slate-charcoal': '#1C1E24',
+        'light-primary': '#2C3E6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#021945',
+        'light-surface': '#FAF8F5',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F2F0ED',
+        'light-on-surface': '#1C1B18',
+        'light-on-surface-variant': '#5E5E5C',
+        'light-outline': '#EAE5DC',
+        'light-outline-variant': '#E4E2DF',
+        'dark-primary': '#B4C5FB',
+        'dark-on-primary': '#021945',
+        'dark-primary-container': '#1C2F5B',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-surface': '#121316',
+        'dark-surface-container': '#1C1E24',
+        'dark-surface-container-low': '#191B23',
+        'dark-on-surface': '#F3F1ED',
+        'dark-on-surface-variant': '#ACABA8',
+        'dark-outline': '#2A2D35',
+        'dark-outline-variant': '#2E3038',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Lora"', 'sans-serif'],
+        'headline': ['"Lora"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col justify-end overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Underlying Home Screen Preview -->
+    <div class="absolute inset-0 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md pointer-events-none" aria-hidden="true">
+      <header class="flex items-center justify-between pt-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </span>
+          <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">Renovo</span>
+        </div>
+      </header>
+      <article class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-xl p-gutter-lg opacity-75">
+        <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Décembre 2026</span>
+      </article>
+    </div>
+
+    <!-- Dimmed Scrim -->
+    <a href="../home-active/AccueilProchaineConfession.html" aria-label="Fermer la sélection de date" class="absolute inset-0 bg-obsidian/45 dark:bg-obsidian/70 z-10"></a>
+
+    <!-- Modal Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="picker-title" class="relative z-20 w-full bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline dark:border-dark-outline rounded-t-2xl px-page-margin pt-gutter-md pb-section shadow-xl flex flex-col gap-gutter-md">
+      <!-- Drag Handle -->
+      <div class="flex justify-center">
+        <span class="w-10 h-1 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+      </div>
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h1 id="picker-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          Planifier ou Reprogrammer
+        </h1>
+        <a href="../home-active/AccueilProchaineConfession.html" aria-label="Fermer" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Interactive Future-Only Calendar Picker -->
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="picker-month-label" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Décembre 2026
+          </span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="picker-prev" type="button" aria-label="Mois précédent" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-40 cursor-not-allowed" disabled>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button id="picker-next" type="button" aria-label="Mois suivant" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 text-center">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">lun.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">mar.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">mer.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">jeu.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">ven.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">sam.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">dim.</span>
+        </div>
+
+        <div id="picker-grid" class="grid grid-cols-7 gap-y-gutter-xs text-center tabular-nums"></div>
+      </div>
+
+      <!-- Live Cascade Preview Card -->
+      <div class="rounded-xl bg-gold-tint text-on-gold-tint p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-antique-gold mt-0.5 shrink-0" aria-hidden="true">autorenew</span>
+        <p id="cascade-preview" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+          Échéance fixée au <strong class="font-semibold">Mercredi 23 déc. 2026</strong> — Les prochaines confessions seront automatiquement recalculées tous les 3 semaines le Mercredi.
+        </p>
+      </div>
+
+      <!-- Primary Confirmation Button -->
+      <a href="../home-active/AccueilProchaineConfession.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-liturgical-indigo text-on-liturgical-indigo font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg">Confirmer cette date</span>
+      </a>
+
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('renovo-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      const MONTHS_FR = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+      const MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      const DAYS_FULL = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+
+      const TODAY_NUM = 20261215; // 15 décembre 2026
+      let viewYear = 2026;
+      let viewMonth = 11;
+      let selectedISO = '2026-12-23';
+
+      const monthLabel = document.getElementById('picker-month-label');
+      const gridEl = document.getElementById('picker-grid');
+      const prevBtn = document.getElementById('picker-prev');
+      const nextBtn = document.getElementById('picker-next');
+      const previewEl = document.getElementById('cascade-preview');
+
+      function toISO(y, m, d) {
+        return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+
+      function toNum(y, m, d) {
+        return y * 10000 + (m + 1) * 100 + d;
+      }
+
+      function updateCascade() {
+        const [y, m, d] = selectedISO.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const dayName = DAYS_FULL[dt.getDay()];
+        const label = dayName + ' ' + d + ' ' + MONTHS_SHORT[m - 1] + ' ' + y;
+        previewEl.innerHTML = 'Échéance fixée au <strong class="font-semibold">' + label + '</strong> — Les prochaines confessions seront automatiquement recalculées tous les 3 semaines le ' + dayName + '.';
+      }
+
+      function renderPicker() {
+        monthLabel.textContent = MONTHS_FR[viewMonth] + ' ' + viewYear;
+        const isCurrentMonth = viewYear === 2026 && viewMonth === 11;
+        prevBtn.disabled = isCurrentMonth;
+        prevBtn.className = isCurrentMonth
+          ? 'inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-40 cursor-not-allowed'
+          : 'inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low';
+
+        gridEl.innerHTML = '';
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'h-9';
+          gridEl.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = toISO(viewYear, viewMonth, day);
+          const isPast = toNum(viewYear, viewMonth, day) < TODAY_NUM;
+          const isSelected = iso === selectedISO;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isPast;
+          btn.textContent = String(day);
+          btn.className = 'h-9 flex items-center justify-center rounded-md font-body text-body-sm transition-colors duration-state-change ease-state-change ' +
+            (isPast
+              ? 'text-light-on-surface-variant/35 dark:text-dark-on-surface-variant/35 cursor-not-allowed'
+              : isSelected
+                ? 'bg-liturgical-indigo text-on-liturgical-indigo font-semibold'
+                : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low');
+
+          if (!isPast) {
+            btn.addEventListener('click', function () {
+              selectedISO = iso;
+              renderPicker();
+              updateCascade();
+            });
+          }
+          gridEl.appendChild(btn);
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (viewYear === 2026 && viewMonth === 11) return;
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderPicker();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderPicker();
+      });
+
+      renderPicker();
+      updateCascade();
+    })();
+  </script>
+
+
+</body></html>

@@ -12,6 +12,7 @@ import '../core/utils/confession_frequency.dart';
 import '../core/utils/date_utils.dart';
 import '../core/utils/prediction_calculator.dart';
 import '../core/utils/reminder_calculator.dart';
+import '../data/database/database_helper.dart';
 import '../data/models/confession.dart';
 
 class ReminderPreferences {
@@ -201,11 +202,20 @@ class NotificationService {
 
   Future<void> rescheduleReminders({
     required Iterable<Confession> confessions,
+    DateTime? scheduledDate,
+    int? cycleWeeks,
+    int? preferredWeekday,
     DateTime? now,
   }) {
     final snapshot = confessions.toList();
     final operation = _rescheduling.then(
-      (_) => _rescheduleReminders(snapshot, now),
+      (_) => _rescheduleReminders(
+        snapshot,
+        now,
+        scheduledDate: scheduledDate,
+        cycleWeeks: cycleWeeks,
+        preferredWeekday: preferredWeekday,
+      ),
     );
     _rescheduling = operation.then<void>(
       (_) {},
@@ -216,34 +226,63 @@ class NotificationService {
 
   Future<void> _rescheduleReminders(
     List<Confession> confessions,
-    DateTime? now,
-  ) async {
+    DateTime? now, {
+    DateTime? scheduledDate,
+    int? cycleWeeks,
+    int? preferredWeekday,
+  }) async {
     await initialize();
     await _plugin.cancelAllPendingNotifications();
     final preferences = await loadPreferences();
     if (!preferences.enabled) return;
-    final storedCycleWeeks = (await SharedPreferences.getInstance()).getInt(
-      ConfessionFrequency.preferenceKey,
+    final database = DatabaseHelper.instance;
+    final settings = await SharedPreferences.getInstance();
+    final storedCycleWeeks =
+        settings.getInt(ConfessionFrequency.preferenceKey) ??
+        int.tryParse(
+          await database.getSetting(ConfessionFrequency.preferenceKey) ?? '',
+        );
+    final configuredCycleWeeks = ConfessionFrequency.clampWeeks(
+      cycleWeeks ?? storedCycleWeeks ?? ConfessionFrequency.defaultWeeks,
     );
-    final cycleWeeks = ConfessionFrequency.clampWeeks(
-      storedCycleWeeks ?? ConfessionFrequency.defaultWeeks,
+    final storedWeekday = int.tryParse(
+      await database.getSetting('preferred_weekday') ?? '',
     );
+    final configuredWeekday =
+        preferredWeekday ??
+        (storedWeekday != null &&
+                storedWeekday >= DateTime.monday &&
+                storedWeekday <= DateTime.sunday
+            ? storedWeekday
+            : DateTime.saturday);
+    final storedDate = await database.getSetting('active_confession_date');
+    final activeDate =
+        scheduledDate ??
+        (storedDate == null || storedDate.isEmpty
+            ? null
+            : DateTime.parse(storedDate));
 
     final normalizedConfessions = confessions
         .map((confession) => confession.normalizedDate)
         .toList();
-    if (normalizedConfessions.isEmpty) return;
-    var latestConfessionDate = normalizedConfessions.first;
-    for (final date in normalizedConfessions.skip(1)) {
-      if (date.isAfter(latestConfessionDate)) latestConfessionDate = date;
+    var latestConfessionDate = normalizedConfessions.isEmpty
+        ? null
+        : normalizedConfessions.first;
+    if (normalizedConfessions.isNotEmpty) {
+      for (final date in normalizedConfessions.skip(1)) {
+        if (date.isAfter(latestConfessionDate!)) latestConfessionDate = date;
+      }
     }
 
     final currentTime = now ?? DateTime.now();
-    final predictions = PredictionCalculator.calculatePredictions(
-      latestConfessionDate: latestConfessionDate,
-      cycleWeeks: cycleWeeks,
-      now: currentTime,
-    );
+    final predictions = activeDate == null
+        ? PredictionCalculator.calculatePredictions(
+            latestConfessionDate: latestConfessionDate,
+            cycleWeeks: configuredCycleWeeks,
+            preferredWeekday: configuredWeekday,
+            now: currentTime,
+          )
+        : [RenovoDateUtils.normalizeDate(activeDate)];
     final deadline = predictions.where((date) {
       final deadlineEnd = date.add(const Duration(hours: 72));
       return !currentTime.isAfter(deadlineEnd);
@@ -269,7 +308,10 @@ class NotificationService {
     for (var index = 0; index < reminders.length; index++) {
       final reminder = reminders[index];
       if (!reminder.scheduledAt.isAfter(currentTime)) continue;
-      final content = reminderContentFor(reminder.milestone);
+      final content = reminderContentFor(
+        reminder.milestone,
+        preferredWeekday: configuredWeekday,
+      );
       await _plugin.zonedSchedule(
         id: _notificationId(deadline, index),
         title: content.title,
@@ -326,12 +368,31 @@ class NotificationService {
 
   @visibleForTesting
   static ({String title, String body}) reminderContentFor(
-    ReminderMilestone milestone,
-  ) {
+    ReminderMilestone milestone, {
+    int preferredWeekday = DateTime.saturday,
+  }) {
+    const weekdayNames = [
+      'lundi',
+      'mardi',
+      'mercredi',
+      'jeudi',
+      'vendredi',
+      'samedi',
+      'dimanche',
+    ];
+    if (preferredWeekday < DateTime.monday ||
+        preferredWeekday > DateTime.sunday) {
+      throw ArgumentError.value(
+        preferredWeekday,
+        'preferredWeekday',
+        'Le jour préféré doit être compris entre 1 et 7.',
+      );
+    }
     return switch (milestone) {
       ReminderMilestone.weekBefore => (
         title: 'Confession dans 7 jours',
-        body: 'Préparez votre cœur pour samedi prochain.',
+        body:
+            'Préparez votre cœur pour ${weekdayNames[preferredWeekday - 1]} prochain.',
       ),
       ReminderMilestone.threeDaysBefore => (
         title: 'Confession dans 3 jours',

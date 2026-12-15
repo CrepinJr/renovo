@@ -5,11 +5,18 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/utils/date_utils.dart';
 import '../core/utils/confession_frequency.dart';
+import '../core/utils/prediction_calculator.dart';
+import '../providers/confessions_provider.dart';
 import '../providers/frequency_provider.dart';
+import '../providers/preferred_weekday_provider.dart';
 import '../providers/notification_provider.dart';
+import '../providers/predictions_provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/notification_service.dart';
+
+const _weekdayShortLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -25,6 +32,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final frequency = ref.watch(confessionFrequencyWeeksProvider);
+    final preferredWeekday = ref.watch(preferredWeekdayProvider);
     final reminders = ref.watch(reminderSettingsProvider);
     final themeMode = ref.watch(themeModeProvider);
     final weeks = frequency.asData?.value ?? ConfessionFrequency.defaultWeeks;
@@ -64,14 +72,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildFrequencyCard(frequency, weeks),
+                  _buildFrequencyCard(
+                    frequency,
+                    weeks,
+                    preferredWeekday,
+                    preferredWeekday.asData?.value ?? DateTime.saturday,
+                  ),
                   const SizedBox(height: 16),
                   _buildReminderCard(reminders),
                   const SizedBox(height: 16),
                   _buildAppearanceCard(themeMode),
                   const SizedBox(height: 24),
                   Text(
-                    'Renovo • Version 2.1.0',
+                    'Renovo • Version 2.2.0',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.plusJakartaSans(
                       color: isDark
@@ -102,7 +115,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
-  Widget _buildFrequencyCard(AsyncValue<int> frequency, int weeks) {
+  Widget _buildFrequencyCard(
+    AsyncValue<int> frequency,
+    int weeks,
+    AsyncValue<int> preferredWeekday,
+    int weekday,
+  ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final foreground = isDark
         ? AppTheme.darkOnSurface
@@ -240,6 +258,97 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: 20),
+            Text(
+              'Jour préféré de la semaine',
+              style: GoogleFonts.plusJakartaSans(
+                color: foregroundVariant,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (var day = DateTime.monday; day <= DateTime.sunday; day++)
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        right: day == DateTime.sunday ? 0 : 4,
+                      ),
+                      child: ChoiceChip(
+                        key: ValueKey('preferred-weekday-$day'),
+                        label: Text(_weekdayShortLabels[day - 1]),
+                        selected: weekday == day,
+                        showCheckmark: false,
+                        onSelected: preferredWeekday.asData == null
+                            ? null
+                            : (selected) {
+                                if (selected) _setPreferredWeekday(day);
+                              },
+                        labelStyle: TextStyle(
+                          color: weekday == day
+                              ? AppTheme.onLiturgicalIndigo
+                              : foreground,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        selectedColor: AppTheme.liturgicalIndigo,
+                        backgroundColor: lowSurface,
+                        side: BorderSide(
+                          color: weekday == day
+                              ? AppTheme.liturgicalIndigo
+                              : outline,
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 0),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            if (preferredWeekday.hasError) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Jour préféré indisponible : ${preferredWeekday.error}',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Builder(
+              builder: (context) {
+                final confessions =
+                    ref.watch(confessionsProvider).asData?.value ?? const [];
+                final activeSchedule = ref.watch(activeUpcomingDateProvider);
+                final anchor = confessions.isNotEmpty
+                    ? confessions.first.normalizedDate
+                    : activeSchedule ??
+                          RenovoDateUtils.normalizeDate(DateTime.now());
+                final preview = PredictionCalculator.alignToWeekday(
+                  anchor.add(Duration(days: weeks * 7)),
+                  preferredWeekday: weekday,
+                );
+                return Container(
+                  key: const ValueKey('preferred-weekday-preview'),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTheme.goldTint,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'Prochaine échéance automatique : '
+                    '${RenovoDateUtils.formatFullFrenchDate(preview)}',
+                    style: GoogleFonts.plusJakartaSans(
+                      color: AppTheme.onAntiqueGold,
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -260,6 +369,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     } catch (error) {
       if (mounted) {
         _showMessage('Impossible d’enregistrer le rythme : $error', true);
+      }
+    }
+  }
+
+  Future<void> _setPreferredWeekday(int weekday) async {
+    try {
+      await ref
+          .read(preferredWeekdayProvider.notifier)
+          .setPreferredWeekday(weekday);
+    } catch (error) {
+      if (mounted) {
+        _showMessage('Impossible d’enregistrer le jour préféré : $error', true);
       }
     }
   }

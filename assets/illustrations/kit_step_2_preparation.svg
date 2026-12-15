@@ -1,0 +1,16 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bible ouverte sur une table en bois à côté d'une bougie votive">
+  <rect width="320" height="180" fill="#EFE9DF"/>
+  <polygon points="236,56 110,0 280,0" fill="#C59B27" fill-opacity="0.14"/>
+  <circle cx="236" cy="56" r="34" fill="#C59B27" fill-opacity="0.16"/>
+  <rect y="128" width="320" height="52" fill="#8D6A4E"/>
+  <rect y="128" width="320" height="5" fill="#73543C"/>
+  <path d="M52 126L82 106H196L216 126H52Z" fill="#2C3E6B"/>
+  <path d="M62 121L88 94C112 88 134 92 142 98V121H62Z" fill="#FAF8F5"/>
+  <path d="M206 121L180 94C156 88 148 92 142 98V121H206Z" fill="#F2EDE4"/>
+  <line x1="142" y1="98" x2="142" y2="122" stroke="#C59B27" stroke-width="1.5"/>
+  <path d="M88 104H130M84 110H130M154 104H188M154 110H192" stroke="#CFC7BA" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="224" y="84" width="24" height="44" rx="4" fill="#FAF8F5" stroke="#DDD3C2" stroke-width="1.5"/>
+  <rect x="224" y="84" width="24" height="8" rx="2" fill="#8C3B4A" fill-opacity="0.75"/>
+  <path d="M236 58C236 58 243 69 243 74C243 78.4 239.8 81 236 81C232.2 81 229 78.4 229 74C229 69 236 58 236 58Z" fill="#C59B27"/>
+  <circle cx="236" cy="74" r="3" fill="#FAF8F5"/>
+</svg>

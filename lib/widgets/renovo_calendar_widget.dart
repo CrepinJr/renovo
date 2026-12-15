@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
+
 import '../core/theme/app_theme.dart';
 import '../core/utils/date_utils.dart';
 import '../providers/confessions_provider.dart';
 import '../providers/predictions_provider.dart';
 import '../providers/selected_date_provider.dart';
+import '../providers/preferred_weekday_provider.dart';
+import 'legend_widget.dart';
 
 /// Monthly Calendar Card widget calibrated to the Stitch "Sacred Minimalism" design:
 /// Lora headline-md month header, French weekdays (lun., mar. ...), 12px rounded day cells,
@@ -21,12 +24,18 @@ class RenovoCalendarWidget extends ConsumerWidget {
     final confessionsMap = ref.watch(confessionsMapProvider);
     final predictionsSet = ref.watch(predictionsSetProvider);
     final missedDatesSet = ref.watch(missedPredictionsSetProvider);
+    final preferredWeekday =
+        ref.watch(preferredWeekdayProvider).asData?.value ?? DateTime.saturday;
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final surfaceContainer = isDark ? AppTheme.darkSurfaceContainer : AppTheme.lightSurfaceContainer;
+    final surfaceContainer = isDark
+        ? AppTheme.darkSurfaceContainer
+        : AppTheme.lightSurfaceContainer;
     final outlineColor = isDark ? AppTheme.darkOutline : AppTheme.lightOutline;
     final onSurface = isDark ? AppTheme.darkOnSurface : AppTheme.lightOnSurface;
-    final onSurfaceVariant = isDark ? AppTheme.darkOnSurfaceVariant : AppTheme.lightOnSurfaceVariant;
+    final onSurfaceVariant = isDark
+        ? AppTheme.darkOnSurfaceVariant
+        : AppTheme.lightOnSurfaceVariant;
     final primaryColor = isDark ? AppTheme.darkPrimary : AppTheme.lightPrimary;
     final onPrimary = isDark ? AppTheme.darkOnPrimary : AppTheme.lightOnPrimary;
 
@@ -66,8 +75,14 @@ class RenovoCalendarWidget extends ConsumerWidget {
                   children: [
                     InkWell(
                       onTap: () {
-                        final prevMonth = DateTime(focusedDay.year, focusedDay.month - 1, 1);
-                        ref.read(focusedDayProvider.notifier).setFocusedDay(prevMonth);
+                        final prevMonth = DateTime(
+                          focusedDay.year,
+                          focusedDay.month - 1,
+                          1,
+                        );
+                        ref
+                            .read(focusedDayProvider.notifier)
+                            .setFocusedDay(prevMonth);
                       },
                       borderRadius: BorderRadius.circular(9999),
                       child: Container(
@@ -88,8 +103,14 @@ class RenovoCalendarWidget extends ConsumerWidget {
                     const SizedBox(width: 4),
                     InkWell(
                       onTap: () {
-                        final nextMonth = DateTime(focusedDay.year, focusedDay.month + 1, 1);
-                        ref.read(focusedDayProvider.notifier).setFocusedDay(nextMonth);
+                        final nextMonth = DateTime(
+                          focusedDay.year,
+                          focusedDay.month + 1,
+                          1,
+                        );
+                        ref
+                            .read(focusedDayProvider.notifier)
+                            .setFocusedDay(nextMonth);
                       },
                       borderRadius: BorderRadius.circular(9999),
                       child: Container(
@@ -112,6 +133,9 @@ class RenovoCalendarWidget extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 12),
+            CalendarLegendWidget(
+              preferredDayLabel: _weekdayNames[preferredWeekday - 1],
+            ),
 
             // TableCalendar with custom header suppressed (headerVisible: false)
             TableCalendar(
@@ -128,7 +152,15 @@ class RenovoCalendarWidget extends ConsumerWidget {
               daysOfWeekStyle: DaysOfWeekStyle(
                 dowTextFormatter: (date, locale) {
                   // Returns "lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."
-                  const days = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+                  const days = [
+                    'lun.',
+                    'mar.',
+                    'mer.',
+                    'jeu.',
+                    'ven.',
+                    'sam.',
+                    'dim.',
+                  ];
                   return days[(date.weekday - 1) % 7];
                 },
                 weekdayStyle: GoogleFonts.plusJakartaSans(
@@ -144,13 +176,20 @@ class RenovoCalendarWidget extends ConsumerWidget {
                   color: onSurfaceVariant,
                 ),
               ),
-              selectedDayPredicate: (day) => RenovoDateUtils.isSameDay(selectedDate, day),
+              selectedDayPredicate: (day) =>
+                  RenovoDateUtils.isSameDay(selectedDate, day),
               onDaySelected: (newSelectedDay, newFocusedDay) {
-                ref.read(selectedDateProvider.notifier).selectDate(newSelectedDay);
-                ref.read(focusedDayProvider.notifier).setFocusedDay(newFocusedDay);
+                ref
+                    .read(selectedDateProvider.notifier)
+                    .selectDate(newSelectedDay);
+                ref
+                    .read(focusedDayProvider.notifier)
+                    .setFocusedDay(newFocusedDay);
               },
               onPageChanged: (newFocusedDay) {
-                ref.read(focusedDayProvider.notifier).setFocusedDay(newFocusedDay);
+                ref
+                    .read(focusedDayProvider.notifier)
+                    .setFocusedDay(newFocusedDay);
               },
               rowHeight: 46,
               calendarBuilders: CalendarBuilders(
@@ -183,7 +222,10 @@ class RenovoCalendarWidget extends ConsumerWidget {
                   );
                 },
                 todayBuilder: (context, day, currentFocusedDay) {
-                  final isSelected = RenovoDateUtils.isSameDay(selectedDate, day);
+                  final isSelected = RenovoDateUtils.isSameDay(
+                    selectedDate,
+                    day,
+                  );
                   return _buildDayItem(
                     day: day,
                     isSelected: isSelected,
@@ -204,6 +246,16 @@ class RenovoCalendarWidget extends ConsumerWidget {
       ),
     );
   }
+
+  static const _weekdayNames = [
+    'Lundi',
+    'Mardi',
+    'Mercredi',
+    'Jeudi',
+    'Vendredi',
+    'Samedi',
+    'Dimanche',
+  ];
 
   Widget _buildDayItem({
     required DateTime day,
@@ -235,9 +287,11 @@ class RenovoCalendarWidget extends ConsumerWidget {
       textColor = onSurface;
     } else if (isMissed) {
       border = Border.all(
-        color: (isDark
-            ? AppTheme.darkOnSurfaceVariant
-            : AppTheme.lightOnSurfaceVariant).withValues(alpha: 0.35),
+        color:
+            (isDark
+                    ? AppTheme.darkOnSurfaceVariant
+                    : AppTheme.lightOnSurfaceVariant)
+                .withValues(alpha: 0.35),
         width: 1,
       );
       textColor = isDark
@@ -258,8 +312,9 @@ class RenovoCalendarWidget extends ConsumerWidget {
       dotColor = isSelected
           ? onPrimary
           : (isDark
-                ? AppTheme.darkOnSurfaceVariant
-                : AppTheme.lightOnSurfaceVariant).withValues(alpha: 0.6);
+                    ? AppTheme.darkOnSurfaceVariant
+                    : AppTheme.lightOnSurfaceVariant)
+                .withValues(alpha: 0.6);
     }
 
     return Center(
