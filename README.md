@@ -53,7 +53,7 @@ L'application fonctionne aussi bien **100 % hors-ligne** (stockage local SQLite)
 ## Installation sur Android
 
 1. Rendez-vous sur la page des [**Releases GitHub**](https://github.com/CrepinJr/renovo/releases) ou téléchargez directement l'APK universel de la dernière version :
-  - [**Renovo-v2.2.0-universal.apk**](https://github.com/CrepinJr/renovo/releases/download/v2.2.0/Renovo-v2.2.0-universal.apk) *(Android 7.0+ / compatible architectures 32-bit `armeabi-v7a` et 64-bit `arm64-v8a`)*.
+  - [**Renovo.v2.2.0.apk**](https://github.com/CrepinJr/renovo/releases/download/v2.2.0/Renovo.v2.2.0.apk) *(Android 7.0+ / compatible architectures 32-bit `armeabi-v7a` et 64-bit `arm64-v8a`)*.
 2. Ouvrez le fichier `.apk` téléchargé sur votre smartphone Android.
 3. Si Android le demande, autorisez l'installation d'applications provenant de cette source, puis finalisez l'installation.
 
